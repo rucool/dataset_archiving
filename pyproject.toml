@@ -25,7 +25,7 @@ dependencies = [
   "gsw==3.6.19",
   "geopandas==1.0.1",
   "PyYAML==6.0.2",
-  "requests==2.32.3",
+  "requests==2.33.0",
   "PyCO2SYS==1.8.3.4",
   "cool_maps==1.0.1"
 ]
