@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataset_archiving"
+dynamic = ["version"]
+description = "Tools to post-process and prepare datasets for archiving."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+  { name = "Laura Nazzaro", email = "nazzaro@marine.rutgers.edu" },
+  { name = "Lori Garzio", email = "lgarzio@marine.rutgers.edu" }
+]
+urls = { Repository = "https://github.com/rucool/dataset_archiving" }
+dependencies = [
+  "pandas==2.2.3",
+  "erddapy==2.2.3",
+  "cartopy==0.24.0",
+  "netCDF4==1.7.2",
+  "cmocean==4.0.3",
+  "numpy==2.2.2",
+  "xarray==2025.1.2",
+  "scipy==1.15.1",
+  "gsw==3.6.19",
+  "geopandas==1.0.1",
+  "PyYAML==6.0.2",
+  "requests==2.32.3",
+  "PyCO2SYS==1.8.3.4",
+  "cool_maps==1.0.1"
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["dataset_archiving*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "dataset_archiving.__version__" }
