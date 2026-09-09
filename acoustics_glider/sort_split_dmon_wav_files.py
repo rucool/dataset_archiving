@@ -2,7 +2,7 @@
 
 """
 Author: Lori Garzio on 3/17/2025
-Last modified: 3/20/2025
+Last modified: 9/9/2026
 After splitting DMON .wav files (entire deployment) using Mark Baumgartner's reformat_dmon_wav_files.sav program,
 this script 1. figures out which split files need to be sorted (e.g. files from the beginning and/or end of the deployment),
 2. compares the timestamp in those filenames to the glider deployment start and end times.
@@ -50,11 +50,13 @@ def main(filedirectory, deployment):
     
     # move the files with timestamps that fall within the deployment start and end times to the "files_to_archive" directory
     count = 0
+    archived_files = []
     for i, f in enumerate(files):
         ts = pd.to_datetime(f.split('_')[-2]).tz_localize('UTC')  # get the timestamp from the filename
         if (ts <= deployment_end) and (ts >= deployment_start):
             # move the file to the archiving folder
             shutil.move(os.path.join(filedirectory, f), os.path.join(savedir, f))
+            archived_files.append(f)
             count += 1
         # if the file from the beginning of the deployment needed to be split, also grab the file before the first file
         # within the deployment time range to archive (it presumably contains deployment data)
@@ -63,6 +65,18 @@ def main(filedirectory, deployment):
                 f = files[i-1]
                 shutil.move(os.path.join(filedirectory, f), os.path.join(savedir, f))
                 count += 1
+
+    # also copy over the associated .xml, .log, .err files
+    prefixes = [f.split('_LF_')[0] for f in archived_files]
+    unique_prefixes = np.unique(prefixes).tolist()
+    for up in unique_prefixes:
+        for ext in ['.xml', '.log', '.err']:
+            f_newname = f'{up}{ext}'
+            try:
+                shutil.copy(os.path.join(os.path.dirname(filedirectory), 'renamed', f_newname), os.path.join(savedir, f_newname))
+            except FileNotFoundError:
+                print(f'File not found: {f_newname}')
+                continue
 
     # delete the extra split files that were created by the reformat_dmon_wav_files.sav program
     files_to_delete = set(wav_files) - set(files)
