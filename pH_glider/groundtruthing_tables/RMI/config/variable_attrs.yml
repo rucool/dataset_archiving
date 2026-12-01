@@ -1,0 +1,106 @@
+glider_trajectory:
+    attrs:
+        description: Glider deployment/trajectory ID
+        long_name: Glider Trajectory
+deployment_recovery:
+    attrs:
+        description: Water sampling taken at glider deployment or recovery
+time:
+    attrs:
+        long_name: Time (Water Sample)
+        standard_name: time
+        description: Timestamp (UTC) of the discrete water sample collection
+glider_time:
+    attrs:
+        long_name: Time (Glider)
+        standard_name: time
+        description: Timestamp (UTC) of the glider sample
+collection_method:
+    attrs:
+        description: Method by which the water samples were collected (e.g., Niskin, CTD Rosette, bucket)
+        long_name: Collection Method
+depth:
+    attrs:
+        long_name: Depth
+        units: m
+        standard_name: depth
+        description: Depth at which water samples and glider measurements were collected
+    decimal: 0
+longitude:
+    attrs:
+        standard_name: longitude
+        long_name: Longitude (Water Sample)
+        units: degrees_east
+        description: Longitude of the water sample collection
+    decimal: 6
+latitude:
+    attrs:
+        standard_name: latitude
+        long_name: Latitude  (Water Sample)
+        units: degrees_north
+        description: Latitude of the water sample collection
+    decimal: 6
+longitude_glider:
+    attrs:
+        standard_name: longitude
+        long_name: Longitude (Glider)
+        units: degrees_east
+        description: Longitude of the glider sample
+    decimal: 6
+latitude_glider:
+    attrs:
+        standard_name: latitude
+        long_name: Latitude (Glider
+        units: degrees_north
+        description: Latitude of the glider sample
+    decimal: 6
+distance:
+    attrs:
+        long_name: Distance
+        units: m
+        description: Distance calculated between the glider coordinates and water sampling coordinates
+glider_n:
+    attrs:
+        description: Sample size of glider data
+discrete_n:
+    attrs:
+        description: Sample size of discrete water samples
+pH_glider:
+    attrs:
+        units: '1'
+        long_name: pH (Glider)
+        standard_name: sea_water_ph_reported_on_total_scale
+        description: Median pH measured by the glider at depth +/- 1m
+    decimal: 4
+pH_discrete:
+    attrs:
+        units: '1'
+        long_name: pH (Water Sample)
+        standard_name: sea_water_ph_reported_on_total_scale
+        description: Median pH measured from discrete water samples, laboratory value was corrected for temperature, pressure, and salinity using pyCO2SYS
+    decimal: 4
+pH_difference:
+    attrs:
+        units: '1'
+        long_name: pH Difference
+        description: pH_glider minus pH_discrete
+    decimal: 4
+TA_glider:
+    attrs:
+        units: micromoles kg-1
+        long_name: Total Alkalinity (Glider)
+        description: Calculated from glider-based salinity using a linear relationship determined from in-situ water sampling data taken during glider deployment and recovery in addition to ship-based water samples as described in Wright-Fairbanks et al 2020 https://doi.org/10.1029/2020JC016505. This value is median glider-based TA at depth +/- 1m
+    decimal: 1
+TA_discrete:
+    attrs:
+        units: micromoles kg-1
+        long_name: Total Alkalinity (Water Sample)
+        description: Median total alkalinity measured from discrete water samples
+    decimal: 1
+TA_difference:
+    attrs:
+        units: '1'
+        long_name: Total Alkalinity Difference
+        description: TA_glider minus TA_discrete
+    decimal: 1
+
